@@ -1,0 +1,77 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/host-grotesk/wght.css';
+import font from '@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2?url';
+import './style.css';
+import { site, person } from './site.js';
+
+const { title, description, path, wall = 'scroll', word, image = 'home', graph = [], type = 'website', index = true } = Astro.props;
+const url = new URL(path, site.url).href;
+const card = new URL(`/og-${image}.jpg`, site.url).href;
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    { '@type': 'WebSite', '@id': `${site.url}/#site`, url: `${site.url}/`, name: site.name, inLanguage: 'en', publisher: { '@id': person['@id'] } },
+    ...graph,
+  ],
+};
+const at = (p) => (Astro.url.pathname.replace(/\/$/, '') || '/') === p;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {index ? <meta name="robots" content="max-image-preview:large" /> : <meta name="robots" content="noindex" />}
+    {index && <link rel="canonical" href={url} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={card} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title}, next to a white wall of square 3D pins with coloured sides`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f4f4f5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="me" href={site.linkedin} />
+    <link rel="me" href={site.github} />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+    <ClientRouter />
+  </head>
+  <body data-wall={wall} data-word={word}>
+    <a class="skip" href="#content">Skip to the text</a>
+    <canvas id="wall" aria-hidden="true" data-maps="/maps.png" data-tone="/tone.png" transition:persist="wall" transition:animate="none"></canvas>
+    <header transition:animate="none">
+      <a href="/" aria-current={at('/') ? 'page' : undefined}>{site.name}</a>
+      <nav aria-label="Main">
+        <a href="/work" aria-current={at('/work') ? 'page' : undefined}>Work</a>
+        <a href="/about" aria-current={at('/about') ? 'page' : undefined}>About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="content" class:list={{ scroll: wall === 'scroll' }} transition:animate="fade">
+      <slot />
+    </main>
+    <button id="pause" type="button" aria-pressed="false" transition:persist="pause" transition:animate="none">Pause the wall</button>
+    <script>
+      import './wall.js';
+      const button = document.getElementById('pause')!;
+      button.addEventListener('click', () => {
+        const off = document.documentElement.classList.toggle('paused');
+        button.setAttribute('aria-pressed', String(off));
+        button.textContent = off ? 'Start the wall' : 'Pause the wall';
+      });
+      // Astro replaces <html>'s classes between pages, so carry these over.
+      document.addEventListener('astro:before-swap', (e) => {
+        for (const c of ['paused', 'no-wall']) if (document.documentElement.classList.contains(c)) (e as any).newDocument.documentElement.classList.add(c);
+      });
+    </script>
+  </body>
+</html>

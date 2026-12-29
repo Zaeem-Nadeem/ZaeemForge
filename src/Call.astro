@@ -1,0 +1,32 @@
+---
+// An invented call, drawn as two voices and one lookup. Times are only for the drawing.
+const turns = [
+  ['caller', 'Hi, someone was meant to come and look at my boiler today?', 0, 27],
+  ['agent', 'Let me find your booking.', 29, 13],
+  ['lookup', 'Finds the caller by phone number in Jobber, opens the next visit', 33, 17],
+  ['agent', "I have it. They're booked for two o'clock. Shall I text you when they set off?", 48, 32],
+  ['caller', 'Yes please.', 83, 8],
+];
+---
+<figure>
+  <ol>
+    {turns.map(([who, says, start, length]) => (
+      <li class={who} style={`--from:${start};--long:${length}`}>
+        <span class="bar" aria-hidden="true"></span>
+        <p><b>{{ caller: 'Caller', agent: 'Agent', lookup: 'Meanwhile' }[who]}</b> {says}</p>
+      </li>
+    ))}
+  </ol>
+  <figcaption>An example I made up for this page, not a real customer. The agent keeps talking while the lookup runs, so the line never goes quiet.</figcaption>
+</figure>
+
+<style>
+  ol { list-style: none; padding: clamp(28px, 4vw, 64px) var(--side); background: var(--air); display: grid; gap: clamp(16px, 1.7vw, 28px); }
+  li { padding-left: calc(var(--from) * 0.9%); }
+  .bar { display: block; width: calc(var(--long) * 0.9% / (1 - var(--from) * 0.009)); height: clamp(20px, 2.3vw, 38px); background: var(--ink); }
+  .agent .bar { background: var(--vermilion); }
+  .lookup .bar { background: repeating-linear-gradient(90deg, var(--cobalt) 0 10px, transparent 10px 15px); }
+  p { font-size: clamp(17px, 1.5vw, 23px); line-height: 1.35; margin-top: 10px; max-width: 34em; }
+  b { font-weight: 640; margin-right: 0.35em; }
+  @media (max-width: 759px) { li { padding-left: calc(var(--from) * 0.2%); } .bar { width: calc(var(--long) * 2.4%); } }
+</style>
