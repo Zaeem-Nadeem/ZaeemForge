@@ -1,0 +1,67 @@
+---
+import Base from '../Base.astro';
+import Foot from '../Foot.astro';
+import Call from '../Call.astro';
+import { site, personId, crumbs } from '../site.js';
+const path = '/ai-voice-agents', url = site.url + path;
+const title = 'AI voice agent developer in Pakistan, working remotely | Zaeem Nadeem';
+const description = 'Zaeem Nadeem builds AI phone agents that look up customers in Jobber or Zendesk during the call. Node.js, TypeScript, OpenAI, Gemini. Open to remote roles.';
+const graph = [
+  { '@type': 'Article', '@id': `${url}#article`, headline: 'How I build AI voice agents', description, author: { '@id': personId }, about: ['AI voice agents', 'LLM tool calling'], mainEntityOfPage: url, image: `${site.url}/og-ai-voice-agents.jpg`, datePublished: site.updated, dateModified: site.updated },
+  crumbs(['AI voice agents', path]),
+];
+---
+<Base title={title} description={description} path={path} wall="voice" image="ai-voice-agents" graph={graph} type="article">
+  <div class="hero"><div class="beside">
+    <h1 class="long">AI voice agents</h1>
+    <p class="big">I build phone agents that do something useful while they talk.</p>
+    <p>I'm a developer in Khanewal, Pakistan, and I work remotely. My day job is Chatley.ai, a platform for AI phone agents.</p>
+    <p class="go"><a href="#contact">Get in touch</a></p>
+  </div></div>
+
+  <div class="sheet vermilion">
+    <section class="part">
+      <h2>What happens in a good call</h2>
+      <div>
+        <p>Someone calls with a question. The agent works out what they want, finds them in the system the business already uses, and answers with their own booking or ticket. If it can't help, it says so and passes the call on with what it has learned.</p>
+        <p>The talking is the easy half. The lookup has to finish before the pause gets awkward.</p>
+      </div>
+    </section>
+    <Call />
+    <section class="part">
+      <h2>What I've built</h2>
+      <div>
+        <ul>
+          <li>Jobber and Zendesk integrations, with OAuth, webhooks and lookups in the middle of a call</li>
+          <li>Call summaries and insights with OpenAI and Gemini, used by live customers</li>
+          <li>A white-label platform where agencies sell phone agents under their own name and domain</li>
+          <li>The release pipeline and tests that keep it running while it changes</li>
+        </ul>
+        <p class="go"><a href="/work/chatley-ai">More about Chatley.ai</a></p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>How I'd start yours</h2>
+      <div>
+        <ol>
+          <li>Listen to 20 real calls, or read the notes from them. Most calls ask for the same few things.</li>
+          <li>Pick one of those things and let the agent do only that, with the real system behind it.</li>
+          <li>Decide when it must hand over to a person, before deciding how it should sound.</li>
+          <li>Save every call that went wrong and run it again after each change to the prompt or the model.</li>
+        </ol>
+      </div>
+    </section>
+    <section class="part">
+      <h2>Questions people ask</h2>
+      <div>
+        <h3>Which tools do you use?</h3>
+        <p>Node.js and TypeScript with Express, React or Next.js for the dashboard, MongoDB or PostgreSQL, Twilio for phone numbers, and OpenAI or Gemini models with tool calling.</p>
+        <h3>Can an agent use our own CRM?</h3>
+        <p>If it has an API, yes. Jobber and Zendesk are the two I've connected at work. The pattern is the same for others: sign in with OAuth, listen for changes with webhooks, look up the caller during the call.</p>
+        <h3>Do you work with teams outside Pakistan?</h3>
+        <p>Yes, I'm open to remote roles. I'm on UTC+5, so my afternoon overlaps with the European morning and my evening with the US East Coast.</p>
+      </div>
+    </section>
+    <Foot />
+  </div>
+</Base>
