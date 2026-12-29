@@ -1,65 +1,17 @@
-# My Portfolio Website - Overview 🚀
+# zaeem nadeem, portfolio
 
-This repository contains the open-source version of my personal portfolio website.  
-Feel free to explore the code and use it for learning and inspiration.
+The source of my portfolio site: one white wall of square 3D pins that turns into my face, a phone call, a book, a network and any word you type.
 
----
+- **The wall** is raw WebGL2 in `src/shaders.js` and `src/wall.js`. There's no 3D library and no model file. Three passes work out how far each pin stands out, how the light falls, and the pins themselves.
+- **The scenes** (what the wall shows and from where) are in `src/scenes.js`.
+- **The pages** are static [Astro](https://astro.build), so every word is in the HTML before any script runs.
+- **Facts** used on more than one page are in `src/site.js`.
 
-## ⚠️ Usage Notice
+## Run it
 
-This project is shared for learning purposes only.
+```bash
+npm install
+npm run dev
+```
 
-Please do NOT:
-- Clone or replicate the full website or design
-- Repost it with minor content changes
-- Use this project for commercial/client work
-- Create tutorials or content using this exact project
-
-If you use parts of the code, you must provide proper credit linking back to the original repository.
-
-Build your own version — don’t just copy.
-
-— Moncy Yohannan
-
----
-
-## 🛠️ Instructions
-
-I have modified the GSAP Club plugins using trial versions.  
-⚠️ Note: Trial plugins cannot be used for production or hosting.
-
-For official GSAP Club plugins, refer here:  
-https://gsap.com/docs/v3/Installation/
-
----
-
-## ⚙️ Tech Stack
-
-React • TypeScript • GSAP • Three.js • WebGL • HTML • CSS • JavaScript
-
----
-
-## 🎨 Assets Usage
-
-Some 3D assets included in this repository are free to use for learning purposes.
-
-However:
-
-- The original 3D avatar used on my live portfolio is NOT included in this repository
-- That avatar is a custom asset created over ~1 month
-- It is not open source and not available for reuse
-
-Any usage, extraction, or redistribution of that avatar from my live website is strictly prohibited.
-
----
-
-![Protfolio-Preview](https://github.com/user-attachments/assets/3c4557e7-6392-4928-b8a9-7b2476ef4edd)
-
----
-
-## 📄 License
-
-This project is licensed under the Personal Portfolio License (PPL) v1.0.
-
-See the LICENSE file for full details
-
+Set in [Host Grotesk](https://fonts.google.com/specimen/Host+Grotesk) (OFL).
