@@ -103,7 +103,7 @@ const graph = [
       c.save();
       c.translate(M[0], M[1] + d * 0.09);
       c.rotate(tilt);
-      c.scale(d, d);
+      c.scale(d * 1.1, d * 1.1);
       c.strokeStyle = '#1230ea';
       c.lineWidth = 0.05;
       c.lineJoin = 'round';
@@ -128,9 +128,12 @@ const graph = [
       for (const [[x, y], label, side] of [[L, '130', -1], [R, '359', 1], [M, '168', 0]] as [number[], string, number][]) {
         c.fillStyle = '#ff4316';
         c.fillRect(x - big, y - big, big * 2, big * 2);
+        c.textAlign = 'center';
+        const lx = x + side * d * 0.46, ly = side ? y : y - d * 0.42, w = c.measureText(label).width;
+        c.fillStyle = '#ff4316';
+        c.fillRect(lx - w / 2 - type * 0.5, ly - type * 0.8, w + type, type * 1.6);
         c.fillStyle = '#101114';
-        c.textAlign = side < 0 ? 'right' : side ? 'left' : 'center';
-        c.fillText(label, x + side * d * 0.36, side ? y + type * 0.36 : y - d * 0.36);
+        c.fillText(label, lx, ly + type * 0.36);
       }
     };
     slider.addEventListener('input', draw);
