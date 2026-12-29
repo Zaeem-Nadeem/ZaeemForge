@@ -68,6 +68,15 @@ const at = (p) => (Astro.url.pathname.replace(/\/$/, '') || '/') === p;
         button.setAttribute('aria-pressed', String(off));
         button.textContent = off ? 'Start the wall' : 'Pause the wall';
       });
+      // On the home page, a section's text fades before it slides under the header.
+      const fade = () => {
+        for (const s of document.querySelectorAll<HTMLElement>('main.scroll > section:not(:last-child)')) {
+          const left = s.getBoundingClientRect().bottom / innerHeight; // 1 when the text starts to move
+          (s.firstElementChild as HTMLElement).style.opacity = String(Math.max(0, Math.min(1, (left - 0.72) / 0.26)));
+        }
+      };
+      addEventListener('scroll', fade, { passive: true });
+      document.addEventListener('astro:page-load', fade);
       // Astro replaces <html>'s classes between pages, so carry these over.
       document.addEventListener('astro:before-swap', (e) => {
         for (const c of ['paused', 'no-wall']) if (document.documentElement.classList.contains(c)) (e as any).newDocument.documentElement.classList.add(c);

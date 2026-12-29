@@ -105,12 +105,18 @@ async function start() {
   const push = new Float32Array(FX * FY), speed = new Float32Array(FX * FY);
   const tField = texture(gl.LINEAR, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, FX, FY, 0, gl.RED, gl.FLOAT, push));
 
-  let W, H, pin, NX, NY, dist, tHigh, tLight, tBounce, fHigh, fLight, quality = 1;
+  // On a slow graphics card give up sharpness first, and only then use fewer pins.
+  const LEVELS = [[1, 1], [0.8, 1], [0.66, 1], [0.66, 0.86], [0.6, 0.74]]; // [sharpness, pins]
+  let level = 0;
+  try { level = Math.min(LEVELS.length - 1, +sessionStorage.getItem('wall') || 0); } catch { /* storage is off */ }
+  let W, H, pin, NX, NY, dist, tHigh, tLight, tBounce, fHigh, fLight;
   function size() {
     W = innerWidth;
     H = innerHeight;
-    pin = (W < 760 ? W / 86 : Math.max(6.4, W / 206)) / quality;
-    const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(((W < 760 ? 1.5e6 : 3.4e6) * quality) / (W * H)));
+    const [sharp, many] = LEVELS[level];
+    pin = (W < 760 ? W / 86 : Math.max(6.4, W / 206)) / many;
+    const full = Math.min(devicePixelRatio || 1, 2, Math.sqrt((W < 760 ? 1.5e6 : 3.4e6) / (W * H)));
+    const dpr = Math.max(Math.min(1, full), full * sharp);
     cv.width = W * dpr;
     cv.height = H * dpr;
     dist = H / pin / 2 / Math.tan(FOV / 2);
@@ -228,7 +234,7 @@ async function start() {
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, FX, FY, gl.RED, gl.FLOAT, push);
   }
 
-  let clock = 2.4, last = performance.now(), slow = 0, frames = 0;
+  let clock = 2.4, last = performance.now(), before = last, spent = 0, late = 0, frames = 0, warm = false;
   const born = last;
   function frame(now) {
     requestAnimationFrame(frame);
@@ -239,10 +245,18 @@ async function start() {
     if (sheet && sheet.getBoundingClientRect().top <= 0) return; // nothing of the wall is showing
     if (!still && !paused) clock += dt;
 
-    // Draw fewer pins when the device can't keep up.
-    if (++frames > 30) {
-      slow = slow * 0.95 + dt * 0.05;
-      if (frames % 90 === 0 && slow > 0.024 && quality > 0.55) { quality *= 0.84; size(); }
+    // Judge speed over 60 frames at a time, and ignore long gaps: those are the tab, not the card.
+    const gap = now - before;
+    before = now;
+    if (gap < 100) { spent += gap; if (gap > 24) late++; frames++; }
+    if (frames === 60) {
+      if (warm && level < LEVELS.length - 1 && (late > 24 || spent / 60 > 23)) {
+        level++;
+        size();
+        try { sessionStorage.setItem('wall', level); } catch { /* fine */ }
+      }
+      warm = true; // the first second is spent compiling shaders
+      frames = late = spent = 0;
     }
 
     let s;
