@@ -129,7 +129,8 @@ const graph = [
         c.fillStyle = '#ff4316';
         c.fillRect(x - big, y - big, big * 2, big * 2);
         c.textAlign = 'center';
-        const lx = x + side * d * 0.46, ly = side ? y : y - d * 0.42, w = c.measureText(label).width;
+        const w = c.measureText(label).width, edge = w / 2 + type * 0.6;
+        const lx = Math.max(edge, Math.min(cv.width - edge, x + side * d * 0.46)), ly = side ? y : y - d * 0.42;
         c.fillStyle = '#ff4316';
         c.fillRect(lx - w / 2 - type * 0.5, ly - type * 0.8, w + type, type * 1.6);
         c.fillStyle = '#101114';
