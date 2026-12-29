@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Host Grotesk Variable';
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+
 :root {
   color-scheme: only light;
   --ink: #101114;
@@ -108,8 +115,9 @@ footer h2 { font-size: clamp(34px, 3.9vw, 66px); }
   .beside h1.long { font-size: min(11.5vw, 72px); }
   .beside h2 { font-size: min(11.5vw, 72px); }
   form { margin-top: 16px; }
-  #pause { bottom: 4px; right: 20px; font-size: 14px; }
+  #pause { z-index: 3; bottom: 0; right: 20px; font-size: 14px; }
   .part { grid-template-columns: minmax(0, 1fr); }
+  .echo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* the wall already says it */
   .list { margin-top: 10px; }
   .list a { padding: 8px 0; }
   .list strong { font-size: min(8.6vw, 48px); }

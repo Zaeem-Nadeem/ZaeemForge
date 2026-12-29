@@ -31,6 +31,7 @@ const { areas = [], nodes = [], lines = [], label } = Astro.props;
   :global(.case:has(details[open])) .fault { opacity: 1; }
   :global(.case:has(details[open])) g.gate-bad .side { fill: var(--vermilion); }
   :global(.case:has(details[open])) g.gate-bad .top { fill: #ffd9ce; }
+  @media (max-width: 759px) { text { font-size: 20px; } }
   @keyframes run { to { stroke-dashoffset: -18; } }
   @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
   :global(.paused) .flow { animation-play-state: paused; }
