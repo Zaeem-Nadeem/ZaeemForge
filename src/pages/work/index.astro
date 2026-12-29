@@ -1,0 +1,38 @@
+---
+import Base from '../../Base.astro';
+import Foot from '../../Foot.astro';
+import { site, work, personId, crumbs } from '../../site.js';
+const graph = [
+  { '@type': 'CollectionPage', url: `${site.url}/work`, name: 'Work by Zaeem Nadeem', about: { '@id': personId },
+    mainEntity: { '@type': 'ItemList', itemListElement: work.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.name, url: `${site.url}/work/${w.slug}` })) } },
+  crumbs(['Work', '/work']),
+];
+---
+<Base title="Work: FitViz, Chatley.ai, a RAG handbook generator and Azure | Zaeem Nadeem" description="Projects by Zaeem Nadeem: a webcam glasses try-on, AI phone agents at Chatley.ai, a RAG app that writes handbooks from PDFs, and Azure networks to fix." path="/work" wall="word" word="WORK" image="work" graph={graph}>
+  <div class="hero"><div class="beside">
+    <h1 class="long">Work</h1>
+    <ul class="list">
+      {work.map((w) => <li data-spell={w.word}><a href={`/work/${w.slug}`}><strong>{w.name}</strong>{w.line}</a></li>)}
+    </ul>
+  </div></div>
+  <div class="sheet cobalt">
+    <section class="part">
+      <h2>Building now</h2>
+      <div>
+        <h3>Zaamin</h3>
+        <p>For online shops that collect cash at the door. When a delivery fails, Zaamin reaches the customer by WhatsApp, an AI phone call or SMS, then books the fix with the courier. It's a TypeScript monorepo with Postgres, Redis and a voice agent in Python.</p>
+        <h3>Pakka</h3>
+        <p>A sports app for Pakistan. A captain runs the weekly game, players say they're in or out from a WhatsApp link, and substitutes fill the gaps, so nobody ends up paying for everyone. It works in Urdu and English.</p>
+        <p class="note">Both are private while I work on them.</p>
+      </div>
+    </section>
+    <section class="part">
+      <h2>For fun</h2>
+      <div>
+        <p>I got nine small games running in Google's AI playground, fixing one error at a time. Six of them started from a picture.</p>
+        <p class="go"><a href={`${site.github}?tab=repositories`}>My public code on GitHub</a></p>
+      </div>
+    </section>
+    <Foot />
+  </div>
+</Base>
