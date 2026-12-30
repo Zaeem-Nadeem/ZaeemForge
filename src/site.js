@@ -19,7 +19,7 @@ export const work = [
     slug: 'fitviz', name: 'FitViz', scene: 'glasses', word: 'FITVIZ', paint: 'cobalt',
     title: 'FitViz: try on glasses with your webcam',
     line: 'Try on glasses with your webcam.',
-    description: 'How FitViz places glasses on a live face: 468 points from MediaPipe FaceMesh, three that matter, and Three.js in the browser. A project by a team of three.',
+    description: 'How FitViz fits 3D glasses to a live face: your iris is the ruler, and all of it runs in the browser. It began as a final year project by a team of three.',
   },
   {
     slug: 'chatley-ai', name: 'Chatley.ai', scene: 'voice', word: 'CALL', paint: 'vermilion',
