@@ -13,52 +13,71 @@ const graph = [
 <Base title={p.title} description={p.description} path={`/work/${p.slug}`} wall={p.scene} image={p.slug} graph={graph} type="article">
   <div class="hero"><div class="beside">
     <h1>FitViz</h1>
-    <p class="big">A website that puts glasses on your face while you look into your webcam.</p>
-    <p>Our final year project at NFC IET Multan. Three of us built it.</p>
+    <p class="big">Try on glasses with your webcam. They're 3D, and they're cut to the size of your face.</p>
+    <p>Three of us built the first version for our degree at NFC IET Multan. The one online now is a full rebuild from December 2026.</p>
     <p class="go"><a href="https://fitviz.vercel.app">Open FitViz</a><a href={`${site.github}/virtualTryOnFyp`}>Read the code</a></p>
   </div></div>
 
   <div class:list={['sheet', p.paint]}>
     <section class="part">
-      <h2>Three points do most of the work</h2>
+      <h2>The first version was flat</h2>
       <div>
-        <p>FitViz uses MediaPipe FaceMesh, a model from Google that looks at a picture of a face and gives back 468 points in 3D. That sounds like plenty to work with. To place a pair of glasses you need three.</p>
-        <p>The outer corners of the eyes are points 130 and 359. How far apart they are says how big the frames should be, and the line between them says how much the head is tilted. Point 168 sits between the eyes, and that's where the frames go.</p>
+        <p>The version we handed in used MediaPipe FaceMesh, a model from Google that looks at a picture of a face and gives back 468 points in 3D. It placed the glasses with three of them. The outer corners of the eyes, points 130 and 359, set the size and the tilt. Point 168, between the eyes, was where the frames went.</p>
+        <p>But the frames were a flat picture. Look straight at the camera and they sat right. Turn your head and they got narrower, and they never turned with you.</p>
       </div>
     </section>
 
     <figure>
-      <canvas id="face" width="1600" height="1000" role="img" aria-label="468 points in the shape of Zaeem's face, with points 130, 359 and 168 marked and a pair of glasses placed on them. Dragging turns the head."></canvas>
-      <div class="turn"><label for="yaw">Turn my head</label><input id="yaw" type="range" min="-50" max="50" value="-14" /></div>
+      <canvas id="face" width="1600" height="1000" role="img" aria-label="468 points in the shape of Zaeem's face, wearing either the flat frames of the first version or the 3D frames of the new one. Dragging turns the head."></canvas>
+      <div class="turn">
+        <fieldset><legend>Which FitViz</legend>
+          <label><input type="radio" name="which" value="new" checked /><span>New, 3D</span></label>
+          <label><input type="radio" name="which" value="old" /><span>First, flat</span></label>
+        </fieldset>
+        <label for="yaw">Turn my head</label><input id="yaw" type="range" min="-60" max="60" value="-32" />
+      </div>
       <script type="application/json" id="face-points" is:inline set:html={JSON.stringify(points)} />
-      <figcaption>My own face, as the model sees it. Turn it far enough and you'll find the weak spot: the frames get narrower, but they stay flat.</figcaption>
+      <figcaption>My own face, as the model sees it. Turn it, then switch between the two. This is a drawing of the idea, not FitViz itself.</figcaption>
     </figure>
 
     <section class="part">
-      <h2>The weak spot</h2>
+      <h2>Your eye is the ruler</h2>
       <div>
-        <p>In the version we handed in, the frames are a flat picture inside a 3D scene. Look straight at the camera and they sit right. Turn your head and they shrink, because the eye corners get closer together on screen, but they never turn with you.</p>
-        <p>The fix is to work out where the whole head is pointing and use real 3D frames, with arms that go behind the ears. The model already gives enough points for that. We just weren't using them.</p>
+        <p>A webcam picture doesn't say how big anything is. But the coloured part of the eye is close to 11.7 mm across in nearly every adult. FitViz finds yours, and that gives it a scale for the rest of your face. Then it cuts the frame to fit, from the width of your nose to the length of the arms.</p>
+        <p>It was tested on three computer-made heads where the real sizes are known. Looking nearly straight ahead, the distance between the pupils came out wrong by up to 4.3 mm. With the head turned 26 degrees it was up to 6 mm. That's fine for comparing frames. It won't replace an optician.</p>
       </div>
     </section>
 
     <section class="part">
-      <h2>It all happens in the tab</h2>
+      <h2>A pair is a short list of numbers</h2>
       <div>
-        <p>The face model runs in the browser with TensorFlow.js, so the live video doesn't have to go to a server to be tracked. Three.js draws the glasses on top.</p>
-        <p>If you ask the assistant which frames suit you and give it a photo, that photo goes to Google's Gemini, which describes the face shape and suggests styles.</p>
+        <p>There are no pictures of glasses in it. Each pair is a few measurements in millimetres, like lens width, lens height and bridge. The 3D shape, the light coming through the lenses and the shadow on your cheek are all worked out from those. Pull on the rim and the numbers change, so you can make your own pair.</p>
+        <p>Your face is in the 3D scene too, as a solid you can't see. That's how the arms can go behind your head and disappear.</p>
+      </div>
+    </section>
+
+    <section class="part">
+      <h2>Your picture stays with you</h2>
+      <div>
+        <p>The face tracking runs on your own device. Camera pictures and photos are never uploaded or saved, and the page isn't allowed to connect to any other server. The first version could send a photo to Google's Gemini for style advice. That's gone.</p>
+        <p>If you'd rather not use a camera at all, you can borrow a face. Or put the glasses on an egg, a lemon or a cactus and see who wakes up.</p>
       </div>
     </section>
 
     <section class="part">
       <h2>What it's made of</h2>
       <div>
+        <h3>Now</h3>
         <ul>
-          <li>React and TypeScript for the app</li>
-          <li>Three.js for the scene, TensorFlow.js and MediaPipe FaceMesh for the face</li>
-          <li>Supabase for accounts and saved sessions</li>
-          <li>Gemini 1.5 Flash for the style assistant</li>
-          <li>An upload step, so you can try on a picture of your own frames</li>
+          <li>TypeScript and Three.js</li>
+          <li>MediaPipe Face Landmarker for the face, off the main thread so the page stays smooth</li>
+          <li>No accounts and no database</li>
+        </ul>
+        <h3>The version we handed in</h3>
+        <ul>
+          <li>React, TypeScript and Three.js</li>
+          <li>TensorFlow.js and MediaPipe FaceMesh for the face</li>
+          <li>Supabase for accounts, Gemini 1.5 Flash for the style assistant</li>
         </ul>
       </div>
     </section>
@@ -69,12 +88,20 @@ const graph = [
 <style>
   #face { display: block; width: 100%; height: min(86vh, 62vw); touch-action: pan-y; cursor: grab; background: var(--air); }
   .turn { display: flex; align-items: center; gap: 20px; padding: 18px var(--side) 0; font-weight: 600; }
-  .turn input { flex: 1; max-width: 460px; accent-color: var(--cobalt); height: 32px; }
-  @media (max-width: 759px) { #face { height: 118vw; } }
+  .turn fieldset { border: 0; padding: 0; margin: 0 12px 0 0; display: flex; }
+  .turn legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .turn fieldset span { display: block; padding: 10px 16px; border: 2px solid currentColor; cursor: pointer; }
+  .turn fieldset label + label span { border-left: 0; }
+  .turn fieldset input { position: absolute; opacity: 0; }
+  .turn fieldset input:checked + span { background: var(--ink); color: var(--air); border-color: var(--ink); }
+  .turn fieldset input:focus-visible + span { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+  .turn #yaw { flex: 1; max-width: 460px; accent-color: var(--cobalt); height: 32px; }
+  @media (max-width: 759px) { #face { height: 118vw; } .turn { flex-wrap: wrap; } .turn fieldset { width: 100%; margin: 0; } }
 </style>
 
 <script>
-  // The same rule FitViz uses: size and tilt from points 130 and 359, place from point 168.
+  // Flat: the first FitViz, size and tilt from points 130 and 359, place from point 168.
+  // 3D: frames that live in the head's own space, so they turn with it.
   document.addEventListener('astro:page-load', () => {
     const cv = document.getElementById('face') as HTMLCanvasElement | null;
     if (!cv) return;
@@ -86,17 +113,88 @@ const graph = [
       cv.width = box.width * dpr;
       cv.height = box.height * dpr;
       const s = Math.min(cv.height * 0.43, cv.width * 0.46) / 1000, a = (+slider.value * Math.PI) / 180;
-      const at = (i: number) => {
-        const x = flat[i * 3], y = flat[i * 3 + 1], z = flat[i * 3 + 2];
+      const put = (x: number, y: number, z: number) => {
         const X = x * Math.cos(a) + z * Math.sin(a), Z = z * Math.cos(a) - x * Math.sin(a), k = 5200 / (5200 - Z);
         return [cv.width / 2 + X * s * k, cv.height * 0.5 + y * s * k, Z];
       };
+      const at = (i: number) => put(flat[i * 3], flat[i * 3 + 1], flat[i * 3 + 2]);
+      const old = (document.querySelector('[name=which]:checked') as HTMLInputElement).value === 'old';
+      const big = 7 * dpr * Math.max(0.8, box.width / 1300), type = Math.max(15, box.width / 80) * dpr;
+      const tag = (label: string, x: number, y: number) => {
+        c.font = `620 ${type}px "Host Grotesk Variable", Arial, sans-serif`;
+        c.textAlign = 'center';
+        const w = c.measureText(label).width, edge = w / 2 + type * 0.6, lx = Math.max(edge, Math.min(cv.width - edge, x));
+        c.fillStyle = '#ff4316';
+        c.fillRect(lx - w / 2 - type * 0.5, y - type * 0.8, w + type, type * 1.6);
+        c.fillStyle = '#101114';
+        c.fillText(label, lx, y + type * 0.36);
+      };
+
+      // The 3D pair. Its own axes: x across, y down, both in units of S, z in head units.
+      const V = (i: number) => flat.slice(i * 3, i * 3 + 3), l = V(130), r3 = V(359), m3 = V(168);
+      const S = Math.hypot(r3[0] - l[0], r3[1] - l[1]) * 1.1, roll = Math.atan2(r3[1] - l[1], r3[0] - l[0]);
+      const G = (x: number, y: number, z: number) => put(m3[0] + (x * Math.cos(roll) - (y + 0.08) * Math.sin(roll)) * S, m3[1] + (x * Math.sin(roll) + (y + 0.08) * Math.cos(roll)) * S, z);
+      const front = (x: number) => 262 - 330 * x * x;
+      const line = (pts: number[][], close = false) => { c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); if (close) c.closePath(); };
+      const arm = (m: number) => {
+        for (const [dy, tone] of [[0.022, '#0a1c94'], [0, '#1230ea']] as [number, string][]) {
+          const pts: number[][] = [];
+          for (let t = 0; t <= 1.001; t += 0.05) pts.push(G(m * (0.655 + 0.05 * Math.sin(t * Math.PI)), -0.1 + dy + Math.max(0, t - 0.78) * 0.95, front(0.64) - t * 1130));
+          line(pts);
+          c.lineWidth = S * s * 0.05;
+          c.strokeStyle = tone;
+          c.stroke();
+        }
+      };
+      const far = a > 0 ? 1 : -1;
+      c.lineJoin = c.lineCap = 'round';
+      if (!old) { c.globalAlpha = 0.22; arm(far); c.globalAlpha = 1; } // seen through the head
+
       const n = flat.length / 3;
       for (let i = 0; i < n; i++) {
         const [x, y, z] = at(i), near = Math.max(0, Math.min(1, (z + 900) / 1300));
         c.fillStyle = `rgba(16,17,20,${0.16 + 0.8 * near})`;
         const r = (1.5 + 2.3 * near) * dpr * Math.max(0.75, box.width / 1300);
         c.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      if (!old) {
+        c.globalAlpha = Math.min(1, 0.22 + Math.abs(a) * 4);
+        arm(-far);
+        c.globalAlpha = 1;
+        const bez = (p: number[], t: number) => { const u = 1 - t; return u * u * u * p[0] + 3 * u * u * t * p[1] + 3 * u * t * t * p[2] + t * t * t * p[3]; };
+        const half = [[0.1, -0.13, 0.28, -0.2, 0.55, -0.2, 0.64, -0.13], [0.64, -0.13, 0.66, 0.1, 0.56, 0.24, 0.37, 0.24], [0.37, 0.24, 0.18, 0.24, 0.11, 0.08, 0.1, -0.13]];
+        for (let k = 0; k <= 7; k++) {
+          const back = 62 * (1 - k / 7), top = k === 7;
+          c.strokeStyle = top ? '#1230ea' : '#0a1c94';
+          c.lineWidth = S * s * 0.05;
+          for (const m of [-1, 1]) {
+            const pts: number[][] = [];
+            for (const q of half) for (let t = 0; t < 1; t += 0.06) { const x = bez([q[0], q[2], q[4], q[6]], t); pts.push(G(m * x, bez([q[1], q[3], q[5], q[7]], t), front(x) - back)); }
+            line(pts, true);
+            if (top) { c.fillStyle = 'rgba(18,48,234,.12)'; c.fill(); }
+            c.stroke();
+          }
+          const br: number[][] = [];
+          for (let t = -1; t <= 1.001; t += 0.1) br.push(G(t * 0.1, -0.12 + 0.03 * t * t, front(0.1) - back));
+          line(br);
+          c.stroke();
+        }
+        // The ruler: one iris, 11.7 mm.
+        const near = (a > 0 ? [33, 133] : [362, 263]).map(V), mid = near[0].map((v, i) => (v + near[1][i]) / 2);
+        const eye = put(mid[0], mid[1], mid[2] + 40), rad = S * s * 0.058;
+        c.beginPath();
+        c.arc(eye[0], eye[1], rad, 0, Math.PI * 2);
+        c.strokeStyle = '#ff4316';
+        c.lineWidth = big * 0.7;
+        c.stroke();
+        const side = a > 0 ? -1 : 1, ly = eye[1] + S * s * 0.5;
+        c.beginPath();
+        c.moveTo(eye[0], eye[1] + rad);
+        c.lineTo(eye[0], ly);
+        c.lineWidth = big * 0.35;
+        c.stroke();
+        tag('11.7 mm', eye[0] + side * type, ly);
+        return;
       }
       const L = at(130), R = at(359), M = at(168);
       const d = Math.hypot(R[0] - L[0], R[1] - L[1]), tilt = Math.atan2(R[1] - L[1], R[0] - L[0]);
@@ -123,20 +221,13 @@ const graph = [
       c.quadraticCurveTo(0, -0.15, 0.1, -0.09);
       c.stroke();
       c.restore();
-      const big = 7 * dpr * Math.max(0.8, box.width / 1300), type = Math.max(15, box.width / 80) * dpr;
-      c.font = `620 ${type}px "Host Grotesk Variable", Arial, sans-serif`;
       for (const [[x, y], label, side] of [[L, '130', -1], [R, '359', 1], [M, '168', 0]] as [number[], string, number][]) {
         c.fillStyle = '#ff4316';
         c.fillRect(x - big, y - big, big * 2, big * 2);
-        c.textAlign = 'center';
-        const w = c.measureText(label).width, edge = w / 2 + type * 0.6;
-        const lx = Math.max(edge, Math.min(cv.width - edge, x + side * d * 0.46)), ly = side ? y : y - d * 0.42;
-        c.fillStyle = '#ff4316';
-        c.fillRect(lx - w / 2 - type * 0.5, ly - type * 0.8, w + type, type * 1.6);
-        c.fillStyle = '#101114';
-        c.fillText(label, lx, ly + type * 0.36);
+        tag(label, x + side * d * 0.46, side ? y : y - d * 0.42);
       }
     };
+    document.querySelectorAll('[name=which]').forEach((el) => el.addEventListener('change', draw));
     slider.addEventListener('input', draw);
     let from: null | { x: number; v: number } = null;
     cv.addEventListener('pointerdown', (e) => { from = { x: e.clientX, v: +slider.value }; cv.setPointerCapture(e.pointerId); });
