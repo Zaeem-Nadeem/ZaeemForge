@@ -1,0 +1,19 @@
+---
+import { site, work } from './site.js';
+const { after } = Astro.props; // slug of the project just read
+const i = work.findIndex((w) => w.slug === after);
+const next = i < 0 ? null : work[(i + 1) % work.length];
+---
+{next && (
+  <a class:list={['next', next.paint]} href={`/work/${next.slug}`}>
+    <span>Next</span>
+    <strong>{next.name}</strong>
+    <span>{next.line}</span>
+  </a>
+)}
+<footer id="contact">
+  <h2>Say hello</h2>
+  <p class="mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <p>I'm open to remote roles in AI and full stack engineering. I live in Khanewal, Pakistan (UTC+5).</p>
+  <p class="links"><a href={site.linkedin}>LinkedIn</a><a href={site.github}>GitHub</a><a href="/work">Work</a><a href="/ai-voice-agents">AI voice agents</a><a href="/about">About</a></p>
+</footer>

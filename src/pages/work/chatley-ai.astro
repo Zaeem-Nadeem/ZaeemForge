@@ -1,0 +1,74 @@
+---
+import Base from '../../Base.astro';
+import Foot from '../../Foot.astro';
+import Call from '../../Call.astro';
+import { site, work, personId, crumbs } from '../../site.js';
+const p = work.find((w) => w.slug === 'chatley-ai');
+const url = `${site.url}/work/${p.slug}`;
+const graph = [
+  { '@type': 'Article', '@id': `${url}#article`, headline: p.title, description: p.description, author: { '@id': personId }, about: 'AI voice agents', mainEntityOfPage: url, image: `${site.url}/og-${p.slug}.jpg`, datePublished: site.updated, dateModified: site.updated },
+  crumbs(['Work', '/work'], ['Chatley.ai', `/work/${p.slug}`]),
+];
+---
+<Base title={p.title} description={p.description} path={`/work/${p.slug}`} wall={p.scene} image={p.slug} graph={graph} type="article">
+  <div class="hero"><div class="beside">
+    <h1>Chatley.ai</h1>
+    <p class="big">A platform for AI agents that answer the phone.</p>
+    <p>I've been a full stack developer on it since June 2025. The code is private, so this page is about what I build and how much it changed.</p>
+  </div></div>
+
+  <div class:list={['sheet', p.paint]}>
+    <section class="part">
+      <h2>Looking things up while someone waits</h2>
+      <div>
+        <p>A phone agent that only talks isn't much use. People call because they want something from the business: when is the engineer coming, what happened to my ticket.</p>
+        <p>I built the integrations with Jobber and Zendesk. A business signs in once with OAuth, webhooks keep the two sides in step, and the agent can look up the real customer in the middle of the call.</p>
+      </div>
+    </section>
+
+    <Call />
+
+    <section class="part">
+      <h2>One database, many brands</h2>
+      <div>
+        <p>Agencies resell the product as their own, with their name on it and their own domain. All of them share one database, so every query has to know whose data it may touch. I built the white-label and multi-tenant side of that.</p>
+      </div>
+    </section>
+
+    <section class="part">
+      <h2>After they hang up</h2>
+      <div>
+        <p>Every call gets a summary and a short read of what happened in it, written with OpenAI and Gemini models. Live customers use it.</p>
+      </div>
+    </section>
+
+    <section class="part">
+      <h2>The parts nobody demos</h2>
+      <div>
+        <p>Most of what keeps an AI product standing has no AI in it.</p>
+        <dl class="numbers">
+          <div><dt>60%</dt><dd>shorter release cycle. Releases were manual. Now GitHub Actions runs the Jest tests and deploys to Render if they pass.</dd></div>
+          <div><dt>40%</dt><dd>fewer slow database queries, after I redesigned MongoDB schemas, added compound indexes and removed N+1 queries.</dd></div>
+          <div><dt>30%</dt><dd>faster API responses on average, across more than 15 Express endpoints.</dd></div>
+          <div><dt>90%+</dt><dd>test coverage on the critical modules.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="part">
+      <h2>Also in this job</h2>
+      <div>
+        <p>I built features for Füdii, an AI food tracker that's live on Google Play.</p>
+        <p class="go"><a href="/ai-voice-agents">How I build AI voice agents</a></p>
+      </div>
+    </section>
+    <Foot after={p.slug} />
+  </div>
+</Base>
+
+<style>
+  .numbers { display: grid; gap: 28px; margin-top: 0.6em; }
+  .numbers div { display: grid; grid-template-columns: minmax(0, 3.1em) minmax(0, 1fr); gap: 22px; align-items: baseline; }
+  dt { font-weight: 560; font-size: clamp(44px, 4.4vw, 72px); letter-spacing: -0.055em; line-height: 1; }
+  .numbers div { grid-template-columns: clamp(118px, 12vw, 200px) minmax(0, 1fr); }
+</style>
